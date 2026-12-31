@@ -1,6 +1,6 @@
 """Checks the pictures, then saves them to GitHub. Run it once for each job:
 
-    python -m kit.finish ID VERSION "one sentence about the idea"
+    python -m kit.finish ID VERSION "one sentence about the idea" ["one sentence, only if the title may have a typo"]
 
 It expects weekly/ID/vVERSION/wide.jpg, square.jpg and notes.md. done.json is what tells the church's sheet to send the email.
 """
@@ -27,7 +27,7 @@ def main():
     if not os.path.exists(f'{folder}/notes.md'):
         sys.exit(f'Write {folder}/notes.md first.')
     with open(f'{folder}/done.json', 'w') as f:
-        json.dump({'idea': idea[:300]}, f)
+        json.dump({'idea': idea[:300], 'title_check': (sys.argv[4] if len(sys.argv) > 4 else '')[:200]}, f)
     git('add', folder)
     git('commit', '-m', f'Artwork {job} version {version}')
     for wait in (0, 3, 8, 15, 30):

@@ -1,6 +1,6 @@
 # Sermon artwork for Good Shepherd Baptist Church
 
-A Google Sheet asks for artwork here every Monday. You design it, save it with `kit.finish`, and the sheet emails it to Caleb.
+A Google Sheet asks for artwork here every Sunday evening. You design it, save it with `kit.finish`, and the sheet emails it to Caleb.
 He replies with changes or "approve". It then goes on YouTube (wide) and Podbean (square). No one is watching while you work, so don't ask questions. Make the best choice yourself.
 
 ## The request
@@ -22,7 +22,7 @@ It comes as JSON: `{"jobs": [{id, version, title, scripture, speaker, photo_idea
 6. Write `weekly/ID/vN/make.py` with the helpers in `kit/art.py`. It makes `wide.jpg` (1920x1080) and `square.jpg` (1400x1400) next to it.
 7. Look at both full size, and at `phone([...])`. Fix what's wrong, and look again. Expect to go around at least three times. Go through the checklist below.
 8. Write `weekly/ID/vN/notes.md`: the idea, fonts, colors, photo number, page and photographer, and what changed in this version.
-9. `python -m kit.finish ID VERSION "one sentence about the idea"`. This puts it on `main`, which is correct for this repository. Don't open a pull request or make another branch.
+9. `python -m kit.finish ID VERSION "one sentence about the idea"`. If the title looks like it has a typo, a missing apostrophe or the wrong word, add one short sentence about it at the end: `"\"Gods\" may need an apostrophe: \"God's Love\"."` Caleb sees it at the top of the email. Don't change the title yourself, and don't mention capital letters, King James wording or anything you only find unusual. This puts it on `main`, which is correct for this repository. Don't open a pull request or make another branch.
 
 If photo search doesn't work, make one with strong lettering alone, a rich dark background and light. Say so in `notes.md`.
 
