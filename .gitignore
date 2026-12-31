@@ -1,0 +1,5 @@
+photos/
+__pycache__/
+phone.png
+*.tmp.*
+work/
